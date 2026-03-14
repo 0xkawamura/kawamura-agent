@@ -19,7 +19,9 @@
  *   POLL_INTERVAL=5
  */
 
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { IncomingMessage, ServerResponse } from "http";
+type VercelRequest = IncomingMessage & { method?: string; headers: Record<string, string | string[] | undefined> };
+type VercelResponse = ServerResponse & { status: (code: number) => VercelResponse; json: (data: unknown) => void };
 
 // Lazy import to avoid startup cost if not triggered
 let agentStarted = false;
