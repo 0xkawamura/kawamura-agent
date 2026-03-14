@@ -1,11 +1,5 @@
 {
   "version": 2,
-  "crons": [
-    {
-      "path": "/api/agent",
-      "schedule": "* * * * *"
-    }
-  ],
   "functions": {
     "api/agent.ts": {
       "maxDuration": 60
