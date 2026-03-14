@@ -1,4 +1,4 @@
-import { BASE_CSS, BASE_HTML_HEAD } from "../designSystem.js";
+import { BASE_CSS, BASE_HTML_HEAD, STARFIELD_HTML } from "../designSystem.js";
 
 export const toolAppTemplate = {
   slots: [
@@ -22,93 +22,99 @@ export const toolAppTemplate = {
 ${BASE_HTML_HEAD}
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-black text-white page-bg" style="font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; display: flex; flex-direction: column;">
+<body class="text-white page-bg scanlines" style="font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; display: flex; flex-direction: column;">
+${STARFIELD_HTML}
 
   <!-- NAVBAR -->
-  <header class="navbar">
+  <header class="navbar" style="z-index:50;">
     <span style="font-size:clamp(15px,1.4vw,22px);font-weight:700;letter-spacing:-0.02em;">{{BRAND_NAME}}</span>
     <span class="tag accent">Tool</span>
   </header>
 
-  <!-- HERO -->
-  <section style="padding: 14% 5.2% 6%; text-align: center;">
-    <div class="fade-in" style="max-width: 600px; margin: 0 auto;">
-      <p style="font-size: clamp(40px,8vw,80px); margin-bottom: 16px;">{{EMOJI_ICON}}</p>
-      <h1 class="text-h1" style="margin-bottom: 12px;">{{TOOL_NAME}}</h1>
-      <p class="text-subheading" style="color: rgba(255,255,255,0.6);">{{TOOL_DESCRIPTION}}</p>
-    </div>
-  </section>
+  <!-- PAGE CONTENT -->
+  <div style="position:relative;z-index:10;display:flex;flex-direction:column;flex:1;">
 
-  <!-- TOOL INTERFACE -->
-  <section style="padding: 0 5.2% 10%; flex: 1;">
-    <div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto; padding: clamp(24px,4vw,56px);">
-      <div style="position: relative; z-index: 1;">
-        <!-- INPUT 1 -->
-        <div style="margin-bottom: 20px;">
-          <label class="text-label" style="display: block; margin-bottom: 8px; color: rgba(255,255,255,0.75);">{{INPUT_1_LABEL}}</label>
-          <input
-            id="input1"
-            class="input"
-            type="number"
-            placeholder="{{INPUT_1_PLACEHOLDER}}"
-            oninput="calculate()"
-          />
-        </div>
-
-        <!-- INPUT 2 -->
-        <div style="margin-bottom: 20px;">
-          <label class="text-label" style="display: block; margin-bottom: 8px; color: rgba(255,255,255,0.75);">{{INPUT_2_LABEL}}</label>
-          <input
-            id="input2"
-            class="input"
-            type="number"
-            placeholder="{{INPUT_2_PLACEHOLDER}}"
-            oninput="calculate()"
-          />
-        </div>
-
-        <!-- OPERATOR (for calculator-style tools) -->
-        <div style="margin-bottom: 20px;">
-          <label class="text-label" style="display: block; margin-bottom: 8px; color: rgba(255,255,255,0.75);">Operation</label>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="op-btns">
-            <button class="op-btn active" data-op="+" onclick="selectOp(this)">+</button>
-            <button class="op-btn" data-op="-" onclick="selectOp(this)">−</button>
-            <button class="op-btn" data-op="*" onclick="selectOp(this)">×</button>
-            <button class="op-btn" data-op="/" onclick="selectOp(this)">÷</button>
-            <button class="op-btn" data-op="%" onclick="selectOp(this)">%</button>
-          </div>
-        </div>
-
-        <!-- DIVIDER -->
-        <div class="divider" style="margin: 24px 0;"></div>
-
-        <!-- OUTPUT -->
-        <div>
-          <label class="text-label" style="display: block; margin-bottom: 8px; color: rgba(255,255,255,0.75);">{{OUTPUT_LABEL}}</label>
-          <div id="result" class="result-display">
-            <span id="result-value" style="font-size: clamp(28px,4.5vw,64px); font-weight: 700; letter-spacing: -0.02em; color: var(--accent-lime);">—</span>
-          </div>
-        </div>
-
-        <!-- COPY BUTTON -->
-        <button class="btn-primary" onclick="copyResult()" style="margin-top: 20px; width: 100%; justify-content: center;">
-          <i data-lucide="copy" style="width:18px;height:18px;stroke-width:1.5;"></i>
-          Copy Result
-        </button>
-        <p id="copy-msg" style="text-align:center;margin-top:10px;color:var(--accent-lime);font-size:clamp(12px,1.05vw,16px);display:none;">✓ Copied!</p>
+    <!-- HERO -->
+    <section style="padding: 14% 5.2% 6%; text-align: center;">
+      <div class="fade-in" style="max-width: 600px; margin: 0 auto;">
+        <p style="font-size: clamp(40px,8vw,80px); margin-bottom: 16px; filter: drop-shadow(0 0 20px rgba(210,255,85,0.3));">{{EMOJI_ICON}}</p>
+        <h1 class="text-h1 animate-text-flicker" style="margin-bottom: 12px;">{{TOOL_NAME}}</h1>
+        <p class="text-subheading" style="color: rgba(255,255,255,0.60);">{{TOOL_DESCRIPTION}}</p>
       </div>
-    </div>
+    </section>
 
-    <!-- HISTORY -->
-    <div style="max-width: 600px; margin: 24px auto 0;">
-      <h3 class="text-h3" style="margin-bottom: 16px; color: rgba(255,255,255,0.6);">History</h3>
-      <div id="history-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
-    </div>
-  </section>
+    <!-- TOOL INTERFACE -->
+    <section style="padding: 0 5.2% 10%; flex: 1;">
+      <div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto; padding: clamp(24px,4vw,56px);">
+        <div style="position: relative; z-index: 1;">
+          <!-- INPUT 1 -->
+          <div style="margin-bottom: 20px;">
+            <label class="text-label" style="display: block; margin-bottom: 8px; color: rgba(255,255,255,0.70);">{{INPUT_1_LABEL}}</label>
+            <input
+              id="input1"
+              class="input"
+              type="number"
+              placeholder="{{INPUT_1_PLACEHOLDER}}"
+              oninput="calculate()"
+            />
+          </div>
 
-  <footer>
-    <p class="text-label" style="color:rgba(255,255,255,0.3);text-align:center;">{{FOOTER_TEXT}}</p>
-  </footer>
+          <!-- INPUT 2 -->
+          <div style="margin-bottom: 20px;">
+            <label class="text-label" style="display: block; margin-bottom: 8px; color: rgba(255,255,255,0.70);">{{INPUT_2_LABEL}}</label>
+            <input
+              id="input2"
+              class="input"
+              type="number"
+              placeholder="{{INPUT_2_PLACEHOLDER}}"
+              oninput="calculate()"
+            />
+          </div>
+
+          <!-- OPERATOR -->
+          <div style="margin-bottom: 20px;">
+            <label class="text-label" style="display: block; margin-bottom: 8px; color: rgba(255,255,255,0.70);">Operation</label>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="op-btns">
+              <button class="op-btn active" data-op="+" onclick="selectOp(this)">+</button>
+              <button class="op-btn" data-op="-" onclick="selectOp(this)">−</button>
+              <button class="op-btn" data-op="*" onclick="selectOp(this)">×</button>
+              <button class="op-btn" data-op="/" onclick="selectOp(this)">÷</button>
+              <button class="op-btn" data-op="%" onclick="selectOp(this)">%</button>
+            </div>
+          </div>
+
+          <!-- DIVIDER -->
+          <div class="divider" style="margin: 24px 0;"></div>
+
+          <!-- OUTPUT -->
+          <div>
+            <label class="text-label" style="display: block; margin-bottom: 8px; color: rgba(255,255,255,0.70);">{{OUTPUT_LABEL}}</label>
+            <div id="result" class="result-display">
+              <span id="result-value" style="font-size: clamp(28px,4.5vw,64px); font-weight: 700; letter-spacing: -0.02em; color: var(--accent-lime);">—</span>
+            </div>
+          </div>
+
+          <!-- COPY BUTTON -->
+          <button class="btn-primary animate-glow-pulse" onclick="copyResult()" style="margin-top: 20px; width: 100%; justify-content: center;">
+            <i data-lucide="copy" style="width:18px;height:18px;stroke-width:1.5;"></i>
+            Copy Result
+          </button>
+          <p id="copy-msg" style="text-align:center;margin-top:10px;color:var(--accent-lime);font-size:clamp(12px,1.05vw,16px);display:none;text-shadow:0 0 8px rgba(210,255,85,0.6);">✓ Copied!</p>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div style="max-width: 600px; margin: 24px auto 0;">
+        <h3 class="text-h3 font-mono" style="margin-bottom: 16px; color: rgba(255,255,255,0.45); font-size: clamp(13px,1.1vw,18px); letter-spacing: 0.06em;">HISTORY</h3>
+        <div id="history-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="text-label font-mono" style="color:rgba(255,255,255,0.25);text-align:center;">{{FOOTER_TEXT}}</p>
+    </footer>
+
+  </div><!-- /z-index:10 wrapper -->
 
   <script src="script.js"></script>
   <script>lucide.createIcons();</script>
@@ -119,22 +125,23 @@ ${BASE_HTML_HEAD}
 /* Tool App specific */
 .result-display {
   padding: clamp(16px,2vw,28px);
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(210,255,85,0.04);
+  border: 1px solid rgba(210,255,85,0.15);
   border-radius: 12px;
   min-height: 80px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+  box-shadow: inset 0 0 24px rgba(210,255,85,0.03);
 }
 
 .op-btn {
   padding: 8px 20px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
   border-radius: 8px;
-  color: rgba(255,255,255,0.75);
+  color: rgba(255,255,255,0.70);
   font-family: var(--font);
   font-size: clamp(14px,1.2vw,20px);
   font-weight: 600;
@@ -143,20 +150,21 @@ ${BASE_HTML_HEAD}
 }
 
 .op-btn:hover {
-  background: rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.10);
   color: white;
 }
 
 .op-btn.active {
-  background: rgba(210,255,85,0.15);
+  background: rgba(210,255,85,0.12);
   border-color: rgba(210,255,85,0.4);
   color: var(--accent-lime);
+  box-shadow: 0 0 12px rgba(210,255,85,0.15);
 }
 
 .history-item {
   padding: 12px 16px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
   border-radius: 8px;
   display: flex;
   justify-content: space-between;
@@ -191,7 +199,8 @@ function calculate() {
 
   if (isNaN(v1) || isNaN(v2)) {
     resultEl.textContent = '—';
-    resultEl.style.color = 'rgba(255,255,255,0.4)';
+    resultEl.style.color = 'rgba(255,255,255,0.3)';
+    resultEl.style.textShadow = 'none';
     return;
   }
 
@@ -203,7 +212,12 @@ function calculate() {
     case '-': result = v1 - v2; opSymbol = '−'; break;
     case '*': result = v1 * v2; opSymbol = '×'; break;
     case '/':
-      if (v2 === 0) { resultEl.textContent = 'Error: ÷0'; resultEl.style.color = '#ff6b6b'; return; }
+      if (v2 === 0) {
+        resultEl.textContent = 'Error: ÷0';
+        resultEl.style.color = '#ff6b6b';
+        resultEl.style.textShadow = '0 0 8px rgba(255,107,107,0.6)';
+        return;
+      }
       result = v1 / v2; opSymbol = '÷'; break;
     case '%': result = (v1 * v2) / 100; opSymbol = '%'; break;
     default: result = v1 + v2; opSymbol = '+';
@@ -212,8 +226,8 @@ function calculate() {
   const formatted = Number.isInteger(result) ? result : result.toFixed(4).replace(/\\.?0+$/, '');
   resultEl.textContent = formatted;
   resultEl.style.color = 'var(--accent-lime)';
+  resultEl.style.textShadow = '0 0 12px rgba(210,255,85,0.6)';
 
-  // Add to history
   const expr = \`\${v1} \${opSymbol} \${v2} = \${formatted}\`;
   addHistory(expr);
 }
@@ -227,9 +241,10 @@ function addHistory(expr) {
   history.forEach(item => {
     const el = document.createElement('div');
     el.className = 'history-item';
+    const parts = item.split('=');
     el.innerHTML = \`
-      <span style="color:rgba(255,255,255,0.7);">\${item.split('=')[0]}=</span>
-      <span style="color:var(--accent-lime);font-weight:700;">\${item.split('=')[1]}</span>
+      <span style="color:rgba(255,255,255,0.55);">\${parts[0]}=</span>
+      <span style="color:var(--accent-lime);font-weight:700;text-shadow:0 0 8px rgba(210,255,85,0.5);">\${parts[1]}</span>
     \`;
     list.appendChild(el);
   });
@@ -275,6 +290,7 @@ document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));`,
 - Multiple operations: +, −, ×, ÷, %
 - Calculation history (last 5)
 - Keyboard shortcut: Enter to calculate, Ctrl+C to copy
+- Neon glow result display
 
 **Built by {{BRAND_NAME}}**
 `,
